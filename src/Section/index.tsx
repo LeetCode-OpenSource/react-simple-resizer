@@ -15,9 +15,9 @@ type Props = ChildProps &
 class SectionComponent extends React.PureComponent<Props> {
   private readonly defaultInnerRef = React.createRef<HTMLDivElement>();
 
-  private readonly id = this.props.context.createID(this.props);
+  private id = -1;
 
-  private readonly subscription = new Subscription();
+  private subscription?: Subscription;
 
   private sizeInfo?: SizeInfo;
 
@@ -65,12 +65,16 @@ class SectionComponent extends React.PureComponent<Props> {
   }
 
   componentDidMount() {
-    this.subscription.add(this.resize$.subscribe());
+    // Strict Mode can discard a constructor call or replay a mount.
+    if (this.id === -1) {
+      this.id = this.props.context.createID(this.props);
+    }
+    this.subscription = this.resize$.subscribe();
     this.props.context.populateInstance(this.id, this.ref);
   }
 
   componentWillUnmount(): void {
-    this.subscription.unsubscribe();
+    this.subscription?.unsubscribe();
   }
 
   render() {

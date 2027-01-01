@@ -2,6 +2,7 @@ node_modules
 .idea
 /src
 /demo
+/test
 .prettierrc
 tsconfig.json
 tsconfig.build.json

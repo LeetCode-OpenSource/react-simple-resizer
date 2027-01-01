@@ -24,7 +24,7 @@ class BarComponent extends React.PureComponent<Props> {
 
   private readonly interactiveAreaRef = React.createRef<HTMLDivElement>();
 
-  private readonly id = this.props.context.createID(this.props);
+  private id = -1;
 
   private isValidClick: boolean = true;
 
@@ -54,6 +54,10 @@ class BarComponent extends React.PureComponent<Props> {
   private onTouchCancel = this.triggerTouchAction(BarActionType.DEACTIVATE);
 
   componentDidMount() {
+    // Strict Mode can discard a constructor call or replay a mount.
+    if (this.id === -1) {
+      this.id = this.props.context.createID(this.props);
+    }
     this.props.context.populateInstance(this.id, this.ref);
     document.addEventListener('mousemove', this.onMouseMove);
     document.addEventListener('mouseup', this.onMouseUp);
